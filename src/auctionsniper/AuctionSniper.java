@@ -1,12 +1,14 @@
 package auctionsniper;
 
 public class AuctionSniper implements AuctionEventListener {
+    private final String itemId;
     private final Auction auction;
     private final SniperListener sniperListener;
 
     private boolean isWinning = false;
 
-    public AuctionSniper(Auction auction, SniperListener sniperListener) {
+    public AuctionSniper(String itemId, Auction auction, SniperListener sniperListener) {
+        this.itemId = itemId;
         this.auction = auction;
         this.sniperListener = sniperListener;
     }
@@ -28,8 +30,6 @@ public class AuctionSniper implements AuctionEventListener {
         } else {
             int bid = price + increment;
             auction.bid(bid);
-
-            String itemId = "item-id";
             sniperListener.sniperBidding(new SniperState(itemId, price, bid));
         }
     }
