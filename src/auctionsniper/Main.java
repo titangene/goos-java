@@ -57,7 +57,7 @@ public class Main {
     }
 
     public class SniperStateDisplayer implements SniperListener {
-        public void sniperBidding() {
+        public void sniperBidding(SniperState state) {
             showStatus(MainWindow.STATUS_BIDDING);
         }
 

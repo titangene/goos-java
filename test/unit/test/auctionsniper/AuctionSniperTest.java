@@ -10,9 +10,11 @@ import auctionsniper.Auction;
 import auctionsniper.AuctionSniper;
 import auctionsniper.AuctionEventListener.PriceSource;
 import auctionsniper.SniperListener;
+import auctionsniper.SniperState;
 
 @RunWith(JMock.class)
 public class AuctionSniperTest {
+    protected static final String ITEM_ID = "item-id";
     private final Mockery context = new Mockery();
     private final States sniperState = context.states("sniper");
     private final Auction auction = context.mock(Auction.class);
@@ -32,7 +34,7 @@ public class AuctionSniperTest {
     public void reportsLostIfAuctionClosesWhenBidding() {
         context.checking(new Expectations() {{
             ignoring(auction);
-            allowing(sniperListener).sniperBidding();
+            allowing(sniperListener).sniperBidding(with(any(SniperState.class)));
             then(sniperState.is("bidding"));
 
             atLeast(1).of(sniperListener).sniperLost();
@@ -47,9 +49,13 @@ public class AuctionSniperTest {
     public void bidsHigherAndReportsBiddingWhenNewPriceArrives() {
         final int price = 1001;
         final int increment = 25;
+        final int bid = price + increment;
+
         context.checking(new Expectations() {{
-            one(auction).bid(price + increment);
-            atLeast(1).of(sniperListener).sniperBidding();
+            one(auction).bid(bid);
+            atLeast(1).of(sniperListener).sniperBidding(
+                new SniperState(ITEM_ID, price, bid)
+            );
         }});
 
         sniper.currentPrice(price, increment, PriceSource.FromOtherBidder);
@@ -84,14 +90,14 @@ public class AuctionSniperTest {
         context.checking(new Expectations() {{
             ignoring(auction);
 
-            allowing(sniperListener).sniperBidding();
+            allowing(sniperListener).sniperBidding(with(any(SniperState.class)));
             when(sniperState.isNot("winning"));
             then(sniperState.is("bidding"));
 
             allowing(sniperListener).sniperWinning();
             then(sniperState.is("winning"));
 
-            atLeast(1).of(sniperListener).sniperBidding();
+            atLeast(1).of(sniperListener).sniperBidding(with(any(SniperState.class)));
             when(sniperState.is("winning"));
         }});
 

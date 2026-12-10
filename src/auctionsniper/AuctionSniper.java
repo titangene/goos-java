@@ -26,8 +26,11 @@ public class AuctionSniper implements AuctionEventListener {
         if (isWinning) {
             sniperListener.sniperWinning();
         } else {
-            auction.bid(price + increment);
-            sniperListener.sniperBidding();
+            int bid = price + increment;
+            auction.bid(bid);
+
+            String itemId = "item-id";
+            sniperListener.sniperBidding(new SniperState(itemId, price, bid));
         }
     }
 }
