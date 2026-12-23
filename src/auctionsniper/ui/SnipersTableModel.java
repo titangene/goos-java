@@ -2,12 +2,12 @@ package auctionsniper.ui;
 
 import javax.swing.table.AbstractTableModel;
 
-import auctionsniper.SniperState;
+import auctionsniper.SniperSnapshot;
 
 public class SnipersTableModel extends AbstractTableModel {
-    private final static SniperState STARTING_UP = new SniperState("", 0, 0);
+    private final static SniperSnapshot STARTING_UP = new SniperSnapshot("", 0, 0);
     private String statusText = MainWindow.STATUS_JOINING;
-    private SniperState sniperState = STARTING_UP;
+    private SniperSnapshot sniperSnapshot = STARTING_UP;
 
     public int getColumnCount() {
         return Column.values().length;
@@ -20,11 +20,11 @@ public class SnipersTableModel extends AbstractTableModel {
     public Object getValueAt(int rowIndex, int columnIndex) {
         switch (Column.at(columnIndex)) {
             case ITEM_IDENTIFIER:
-                return sniperState.itemId;
+                return sniperSnapshot.itemId;
             case LAST_PRICE:
-                return sniperState.lastPrice;
+                return sniperSnapshot.lastPrice;
             case LAST_BID:
-                return sniperState.lastBid;
+                return sniperSnapshot.lastBid;
             case SNIPER_STATUS:
                 return statusText;
             default:
@@ -33,10 +33,10 @@ public class SnipersTableModel extends AbstractTableModel {
     }
 
     public void sniperStatusChanged(
-        SniperState newSniperState,
+        SniperSnapshot newSniperSnapshot,
         String newStatusText
     ) {
-        sniperState = newSniperState;
+        sniperSnapshot = newSniperSnapshot;
         statusText = newStatusText;
         fireTableRowsUpdated(0, 0);
     }

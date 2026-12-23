@@ -57,10 +57,10 @@ public class Main {
     }
 
     public class SniperStateDisplayer implements SniperListener {
-        public void sniperBidding(final SniperState state) {
+        public void sniperBidding(final SniperSnapshot snapshot) {
             SwingUtilities.invokeLater(new Runnable() {
                 public void run() {
-                    ui.sniperStatusChanged(state, MainWindow.STATUS_BIDDING);
+                    ui.sniperStatusChanged(snapshot, MainWindow.STATUS_BIDDING);
                 }
             });
         }
