@@ -25,7 +25,7 @@ public class SnipersTableModel extends AbstractTableModel {
                 return sniperSnapshot.lastPrice;
             case LAST_BID:
                 return sniperSnapshot.lastBid;
-            case SNIPER_STATUS:
+            case SNIPER_STATE:
                 return statusText;
             default:
                 throw new IllegalArgumentException("No column at " + columnIndex);
