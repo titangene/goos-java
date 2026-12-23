@@ -4,6 +4,8 @@ import javax.swing.JFrame;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
 
+import auctionsniper.SniperState;
+
 import java.awt.BorderLayout;
 import java.awt.Container;
 import java.awt.Dimension;
@@ -52,6 +54,10 @@ public class MainWindow extends JFrame {
 
     public void showStatusText(String statusText) {
         snipers.setStatusText(statusText);
+    }
+
+    public void sniperStatusChanged(SniperState sniperState, String statusText) {
+        snipers.sniperStatusChanged(sniperState, statusText);
     }
 }
 

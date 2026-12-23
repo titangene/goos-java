@@ -30,6 +30,7 @@ public class ApplicationRunner {
         thread.setDaemon(true);
         thread.start();
         driver = new AuctionSniperDriver(1000);
+        // driver.showsSniperStatus(itemId, 0, 0, MainWindow.STATUS_JOINING);
         driver.showsSniperStatus(MainWindow.STATUS_JOINING);
     }
 
@@ -55,6 +56,10 @@ public class ApplicationRunner {
     public void showsSniperHasLostAuction() {
         driver.showsSniperStatus(MainWindow.STATUS_LOST);
     }
+
+    // public void hasShownSniperHasLostAuction(int lastPrice, int lastBid) {
+    //     driver.showsSniperStatus(itemId, lastPrice, lastBid, MainWindow.STATUS_LOST);
+    // }
 
     public void stop() {
         if (driver != null) {
