@@ -10,7 +10,7 @@ import auctionsniper.Auction;
 import auctionsniper.AuctionSniper;
 import auctionsniper.AuctionEventListener.PriceSource;
 import auctionsniper.SniperListener;
-import auctionsniper.SniperState;
+import auctionsniper.SniperSnapshot;
 
 @RunWith(JMock.class)
 public class AuctionSniperTest {
@@ -34,7 +34,7 @@ public class AuctionSniperTest {
     public void reportsLostIfAuctionClosesWhenBidding() {
         context.checking(new Expectations() {{
             ignoring(auction);
-            allowing(sniperListener).sniperBidding(with(any(SniperState.class)));
+            allowing(sniperListener).sniperBidding(with(any(SniperSnapshot.class)));
             then(sniperState.is("bidding"));
 
             atLeast(1).of(sniperListener).sniperLost();
@@ -54,7 +54,7 @@ public class AuctionSniperTest {
         context.checking(new Expectations() {{
             one(auction).bid(bid);
             atLeast(1).of(sniperListener).sniperBidding(
-                new SniperState(ITEM_ID, price, bid)
+                new SniperSnapshot(ITEM_ID, price, bid)
             );
         }});
 
@@ -90,14 +90,14 @@ public class AuctionSniperTest {
         context.checking(new Expectations() {{
             ignoring(auction);
 
-            allowing(sniperListener).sniperBidding(with(any(SniperState.class)));
+            allowing(sniperListener).sniperBidding(with(any(SniperSnapshot.class)));
             when(sniperState.isNot("winning"));
             then(sniperState.is("bidding"));
 
             allowing(sniperListener).sniperWinning();
             then(sniperState.is("winning"));
 
-            atLeast(1).of(sniperListener).sniperBidding(with(any(SniperState.class)));
+            atLeast(1).of(sniperListener).sniperBidding(with(any(SniperSnapshot.class)));
             when(sniperState.is("winning"));
         }});
 
