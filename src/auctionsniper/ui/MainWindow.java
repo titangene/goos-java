@@ -53,7 +53,7 @@ public class MainWindow extends JFrame {
     }
 
     public void showStatusText(String statusText) {
-        snipers.setStatusText(statusText);
+        snipers.setState(statusText);
     }
 
     public void sniperStatusChanged(SniperSnapshot sniperSnapshot, String statusText) {
