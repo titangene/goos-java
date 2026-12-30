@@ -2,10 +2,11 @@ package auctionsniper.ui;
 
 import javax.swing.table.AbstractTableModel;
 
+import auctionsniper.SniperListener;
 import auctionsniper.SniperSnapshot;
 import auctionsniper.SniperState;
 
-public class SnipersTableModel extends AbstractTableModel {
+public class SnipersTableModel extends AbstractTableModel implements SniperListener {
     private final static SniperSnapshot STARTING_UP = new SniperSnapshot("", 0, 0, SniperState.JOINING);
     private SniperSnapshot snapshot = STARTING_UP;
 
@@ -29,8 +30,7 @@ public class SnipersTableModel extends AbstractTableModel {
         return Column.at(columnIndex).valueIn(snapshot);
     }
 
-
-    public void sniperStatusChanged(SniperSnapshot newSnapshot) {
+    public void sniperStateChanged(SniperSnapshot newSnapshot) {
         snapshot = newSnapshot;
         fireTableRowsUpdated(0, 0);
     }

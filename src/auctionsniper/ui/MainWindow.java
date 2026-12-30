@@ -47,7 +47,7 @@ public class MainWindow extends JFrame {
     }
 
     public void sniperStatusChanged(SniperSnapshot sniperSnapshot) {
-        snipers.sniperStatusChanged(sniperSnapshot);
+        snipers.sniperStateChanged(sniperSnapshot);
     }
 }
 
