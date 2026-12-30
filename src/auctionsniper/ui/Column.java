@@ -28,6 +28,8 @@ public enum Column {
         }
     };
 
+    public final String name = null;
+
     abstract public Object valueIn(SniperSnapshot snapshot);
 
     public static Column at(int offset) {
