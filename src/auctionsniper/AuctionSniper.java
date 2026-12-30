@@ -1,16 +1,16 @@
 package auctionsniper;
 
 public class AuctionSniper implements AuctionEventListener {
-    private final String itemId;
     private final Auction auction;
     private final SniperListener sniperListener;
+    private SniperSnapshot snapshot;
 
     private boolean isWinning = false;
 
     public AuctionSniper(String itemId, Auction auction, SniperListener sniperListener) {
-        this.itemId = itemId;
         this.auction = auction;
         this.sniperListener = sniperListener;
+        this.snapshot = new SniperSnapshot(itemId, 0, 0, SniperState.JOINING);
     }
 
     @Override
@@ -26,12 +26,17 @@ public class AuctionSniper implements AuctionEventListener {
     public void currentPrice(int price, int increment, PriceSource priceSource) {
         isWinning = priceSource == PriceSource.FromSniper;
         if (isWinning) {
-            sniperListener.sniperWinning();
+            snapshot = new SniperSnapshot(
+                snapshot.itemId, price, snapshot.lastBid, SniperState.WINNING
+            );
+            sniperListener.sniperStateChanged(snapshot);
         } else {
             int bid = price + increment;
             auction.bid(bid);
-            sniperListener.sniperStateChanged(
-        new SniperSnapshot(itemId, price, bid, SniperState.BIDDING));
+            snapshot = new SniperSnapshot(
+                snapshot.itemId, price, bid, SniperState.BIDDING
+            );
+            sniperListener.sniperStateChanged(snapshot);
         }
     }
 }

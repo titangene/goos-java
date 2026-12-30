@@ -12,7 +12,8 @@ public class SnipersTableModel extends AbstractTableModel {
 
     private static String[] STATUS_TEXT = {
         MainWindow.STATUS_JOINING,
-        MainWindow.STATUS_BIDDING
+        MainWindow.STATUS_BIDDING,
+        MainWindow.STATUS_WINNING
     };
 
     public int getColumnCount() {
