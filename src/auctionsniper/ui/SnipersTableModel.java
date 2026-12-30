@@ -26,6 +26,11 @@ public class SnipersTableModel extends AbstractTableModel implements SniperListe
         return 1;
     }
 
+    @Override
+    public String getColumnName(int column) {
+        return Column.at(column).name;
+    }
+
     public Object getValueAt(int rowIndex, int columnIndex) {
         return Column.at(columnIndex).valueIn(snapshot);
     }
