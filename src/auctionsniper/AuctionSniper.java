@@ -5,8 +5,6 @@ public class AuctionSniper implements AuctionEventListener {
     private final SniperListener sniperListener;
     private SniperSnapshot snapshot;
 
-    private boolean isWinning = false;
-
     public AuctionSniper(String itemId, Auction auction, SniperListener sniperListener) {
         this.auction = auction;
         this.sniperListener = sniperListener;
@@ -15,23 +13,13 @@ public class AuctionSniper implements AuctionEventListener {
 
     @Override
     public void auctionClosed() {
-        if (isWinning) {
-            snapshot = new SniperSnapshot(
-                snapshot.itemId, snapshot.lastPrice, snapshot.lastBid, SniperState.WON
-            );
-            sniperListener.sniperStateChanged(snapshot);
-        } else {
-            snapshot = new SniperSnapshot(
-                snapshot.itemId, snapshot.lastPrice, snapshot.lastBid, SniperState.LOST
-            );
-            sniperListener.sniperStateChanged(snapshot);
-        }
+        snapshot = snapshot.closed();
+        sniperListener.sniperStateChanged(snapshot);
     }
 
     @Override
     public void currentPrice(int price, int increment, PriceSource priceSource) {
-        isWinning = priceSource == PriceSource.FromSniper;
-        if (isWinning) {
+        if (priceSource == PriceSource.FromSniper) {
             snapshot = snapshot.winning(price);
         } else {
             int bid = price + increment;
