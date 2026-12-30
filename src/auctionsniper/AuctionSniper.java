@@ -14,7 +14,7 @@ public class AuctionSniper implements AuctionEventListener {
     @Override
     public void auctionClosed() {
         snapshot = snapshot.closed();
-        sniperListener.sniperStateChanged(snapshot);
+        notifyChange();
     }
 
     @Override
@@ -29,6 +29,10 @@ public class AuctionSniper implements AuctionEventListener {
                 snapshot = snapshot.bidding(price, bid);
                 break;
         }
+        notifyChange();
+    }
+
+    private void notifyChange() {
         sniperListener.sniperStateChanged(snapshot);
     }
 }
