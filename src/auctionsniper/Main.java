@@ -52,17 +52,23 @@ public class Main {
         chat.addMessageListener(
                 new AuctionMessageTranslator(
                     connection.getUser(), 
-                    new AuctionSniper(itemId, auction, new SniperStateDisplayer())
+                    new AuctionSniper(itemId, auction, new SwingThreadSniperListener(snipers))
                 )
         );
         auction.join();
     }
 
-    public class SniperStateDisplayer implements SniperListener {
+    public class SwingThreadSniperListener implements SniperListener {
+        private final SniperListener delegate;
+
+        public SwingThreadSniperListener(SniperListener delegate) {
+            this.delegate = delegate;
+        }
+
         public void sniperStateChanged(final SniperSnapshot snapshot) {
             SwingUtilities.invokeLater(new Runnable() {
                 public void run() {
-                    ui.sniperStatusChanged(snapshot);
+                    delegate.sniperStateChanged(snapshot);
                 }
             });
         }
