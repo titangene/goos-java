@@ -1,8 +1,9 @@
 package test.endtoend.auctionsniper;
 
 import auctionsniper.Main;
-import auctionsniper.ui.MainWindow;
+import auctionsniper.SniperState;
 
+import static auctionsniper.ui.SnipersTableModel.textFor;
 import static test.endtoend.auctionsniper.FakeAuctionServer.XMPP_HOSTNAME;
 
 public class ApplicationRunner {
@@ -30,30 +31,30 @@ public class ApplicationRunner {
         thread.setDaemon(true);
         thread.start();
         driver = new AuctionSniperDriver(1000);
-        driver.showsSniperStatus(MainWindow.STATUS_JOINING);
+        driver.showsSniperStatus(textFor(SniperState.JOINING));
     }
 
     public void hasShownSniperIsBidding() {
-        driver.showsSniperStatus(MainWindow.STATUS_BIDDING);
+        driver.showsSniperStatus(textFor(SniperState.BIDDING));
     }
 
     public void hasShownSniperIsBidding(int lastPrice, int lastBid) {
         driver.showsSniperStatus(itemId, lastPrice, lastBid,
-                                MainWindow.STATUS_BIDDING);
+                                textFor(SniperState.BIDDING));
     }
 
     public void hasShownSniperIsWinning(int winningBid) {
         driver.showsSniperStatus(itemId, winningBid, winningBid,
-                                MainWindow.STATUS_WINNING);
+                                textFor(SniperState.WINNING));
     }
 
     public void hasShownSniperHasWonAuction(int lastPrice) {
         driver.showsSniperStatus(itemId, lastPrice, lastPrice,
-                                MainWindow.STATUS_WON);
+                                textFor(SniperState.WON));
     }
 
     public void showsSniperHasLostAuction() {
-        driver.showsSniperStatus(MainWindow.STATUS_LOST);
+        driver.showsSniperStatus(textFor(SniperState.LOST));
     }
 
     public void stop() {
