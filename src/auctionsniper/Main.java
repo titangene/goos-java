@@ -64,22 +64,6 @@ public class Main {
                 }
             });
         }
-
-        public void sniperLost() {
-            showStatus(MainWindow.STATUS_LOST);
-        }
-
-        public void sniperWon() {
-            showStatus(MainWindow.STATUS_WON);
-        }
-
-        private void showStatus(final String status) {
-            SwingUtilities.invokeLater(new Runnable() {
-                public void run() {
-                    ui.showStatusText(status);
-                }
-            });
-        }
     }
 
     private static XMPPConnection

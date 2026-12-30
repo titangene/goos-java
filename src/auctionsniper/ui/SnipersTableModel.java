@@ -13,7 +13,9 @@ public class SnipersTableModel extends AbstractTableModel {
     private static String[] STATUS_TEXT = {
         MainWindow.STATUS_JOINING,
         MainWindow.STATUS_BIDDING,
-        MainWindow.STATUS_WINNING
+        MainWindow.STATUS_WINNING,
+        MainWindow.STATUS_LOST,
+        MainWindow.STATUS_WON
     };
 
     public int getColumnCount() {
@@ -43,11 +45,6 @@ public class SnipersTableModel extends AbstractTableModel {
     public void sniperStatusChanged(SniperSnapshot newSnapshot) {
         snapshot = newSnapshot;
         state = STATUS_TEXT[newSnapshot.state.ordinal()];
-        fireTableRowsUpdated(0, 0);
-    }
-
-    public void setStatusText(String newStatusText) {
-        state = newStatusText;
         fireTableRowsUpdated(0, 0);
     }
 }

@@ -16,9 +16,15 @@ public class AuctionSniper implements AuctionEventListener {
     @Override
     public void auctionClosed() {
         if (isWinning) {
-            sniperListener.sniperWon();
+            snapshot = new SniperSnapshot(
+                snapshot.itemId, snapshot.lastPrice, snapshot.lastBid, SniperState.WON
+            );
+            sniperListener.sniperStateChanged(snapshot);
         } else {
-            sniperListener.sniperLost();
+            snapshot = new SniperSnapshot(
+                snapshot.itemId, snapshot.lastPrice, snapshot.lastBid, SniperState.LOST
+            );
+            sniperListener.sniperStateChanged(snapshot);
         }
     }
 
