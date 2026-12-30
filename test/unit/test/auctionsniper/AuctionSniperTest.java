@@ -128,7 +128,9 @@ public class AuctionSniperTest {
             );
             then(sniperState.is("winning"));
 
-            atLeast(1).of(sniperListener).sniperStateChanged(with(aSniperThatIs(SniperState.BIDDING)));
+            atLeast(1).of(sniperListener).sniperStateChanged(
+                new SniperSnapshot(ITEM_ID, 200, 225, SniperState.BIDDING)
+            );
             when(sniperState.is("winning"));
         }});
 
