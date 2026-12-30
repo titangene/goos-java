@@ -1,6 +1,5 @@
 package test.endtoend.auctionsniper;
 
-import static org.hamcrest.Matchers.equalTo;
 import static com.objogate.wl.swing.matcher.JLabelTextMatcher.withLabelText;
 import static com.objogate.wl.swing.matcher.IterableComponentsMatcher.matching;
 
@@ -37,12 +36,6 @@ public class AuctionSniperDriver extends JFrameDriver {
                 withLabelText(String.valueOf(lastBid)),
                 withLabelText(statusText)
             )
-        );
-    }
-
-    public void showsSniperStatus(String statusText) {
-        new JTableDriver(this).hasCell(
-            withLabelText(equalTo(statusText))
         );
     }
 }
