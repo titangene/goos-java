@@ -7,7 +7,6 @@ import auctionsniper.SniperState;
 
 public class SnipersTableModel extends AbstractTableModel {
     private final static SniperSnapshot STARTING_UP = new SniperSnapshot("", 0, 0, SniperState.JOINING);
-    private String state = MainWindow.STATUS_JOINING;
     private SniperSnapshot snapshot = STARTING_UP;
 
     private static String[] STATUS_TEXT = {
@@ -35,7 +34,7 @@ public class SnipersTableModel extends AbstractTableModel {
             case LAST_BID:
                 return snapshot.lastBid;
             case SNIPER_STATE:
-                return state;
+                return textFor(snapshot.state);
             default:
                 throw new IllegalArgumentException("No column at " + columnIndex);
         }
@@ -44,7 +43,10 @@ public class SnipersTableModel extends AbstractTableModel {
 
     public void sniperStatusChanged(SniperSnapshot newSnapshot) {
         snapshot = newSnapshot;
-        state = STATUS_TEXT[newSnapshot.state.ordinal()];
         fireTableRowsUpdated(0, 0);
+    }
+
+    public static String textFor(SniperState state) {
+        return STATUS_TEXT[state.ordinal()];
     }
 }
