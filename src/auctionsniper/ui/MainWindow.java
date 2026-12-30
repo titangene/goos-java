@@ -4,8 +4,6 @@ import javax.swing.JFrame;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
 
-import auctionsniper.SniperSnapshot;
-
 import java.awt.BorderLayout;
 import java.awt.Container;
 import java.awt.Dimension;
@@ -15,13 +13,10 @@ public class MainWindow extends JFrame {
     public static final String MAIN_WINDOW_NAME = "Auction Sniper Main";
     private static final String SNIPERS_TABLE_NAME = "Snipers Table";
 
-    private final SnipersTableModel snipers;
-
     public MainWindow(SnipersTableModel snipers) {
         super(APPLICATION_TITLE);
-        this.snipers = snipers;
         setName(MAIN_WINDOW_NAME);
-        fillContentPane(makeSnipersTable());
+        fillContentPane(makeSnipersTable(snipers));
         pack();
         configureForDebugging();
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -41,14 +36,10 @@ public class MainWindow extends JFrame {
         setLocation(300, 300);
     }
 
-    private JTable makeSnipersTable() {
+    private JTable makeSnipersTable(SnipersTableModel snipers) {
         final JTable snipersTable = new JTable(snipers);
         snipersTable.setName(SNIPERS_TABLE_NAME);
         return snipersTable;
-    }
-
-    public void sniperStatusChanged(SniperSnapshot sniperSnapshot) {
-        snipers.sniperStateChanged(sniperSnapshot);
     }
 }
 
