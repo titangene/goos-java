@@ -49,8 +49,8 @@ public class MainWindow extends JFrame {
         return snipersTable;
     }
 
-    public void showStatus(String status) {
-        snipers.setStatusText(status);
+    public void showStatusText(String statusText) {
+        snipers.setStatusText(statusText);
     }
 }
 
