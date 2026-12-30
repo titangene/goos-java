@@ -60,7 +60,7 @@ public class Main {
         public void sniperStateChanged(final SniperSnapshot snapshot) {
             SwingUtilities.invokeLater(new Runnable() {
                 public void run() {
-                    ui.sniperStatusChanged(snapshot, MainWindow.STATUS_BIDDING);
+                    ui.sniperStatusChanged(snapshot);
                 }
             });
         }

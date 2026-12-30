@@ -39,10 +39,7 @@ public class SnipersTableModel extends AbstractTableModel {
     }
 
 
-    public void sniperStatusChanged(
-        SniperSnapshot newSnapshot,
-        String newStatusText
-    ) {
+    public void sniperStatusChanged(SniperSnapshot newSnapshot) {
         snapshot = newSnapshot;
         state = STATUS_TEXT[newSnapshot.state.ordinal()];
         fireTableRowsUpdated(0, 0);
