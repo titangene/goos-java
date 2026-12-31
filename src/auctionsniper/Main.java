@@ -2,6 +2,7 @@ package auctionsniper;
 
 import auctionsniper.ui.MainWindow;
 import auctionsniper.ui.SnipersTableModel;
+import auctionsniper.ui.SwingThreadSniperListener;
 import auctionsniper.xmpp.AuctionMessageTranslator;
 import auctionsniper.xmpp.XMPPAuction;
 import org.jivesoftware.smack.Chat;
@@ -56,22 +57,6 @@ public class Main {
                 )
         );
         auction.join();
-    }
-
-    public class SwingThreadSniperListener implements SniperListener {
-        private final SniperListener delegate;
-
-        public SwingThreadSniperListener(SniperListener delegate) {
-            this.delegate = delegate;
-        }
-
-        public void sniperStateChanged(final SniperSnapshot snapshot) {
-            SwingUtilities.invokeLater(new Runnable() {
-                public void run() {
-                    delegate.sniperStateChanged(snapshot);
-                }
-            });
-        }
     }
 
     private static XMPPConnection
